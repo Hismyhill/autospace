@@ -9,3 +9,8 @@ coverage/
 .env
 .env.*
 !.env.example
+/lib/generated/prisma
+.agents
+.claude
+.windsurf
+
