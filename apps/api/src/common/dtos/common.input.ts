@@ -6,7 +6,7 @@ import {
   ObjectType,
   registerEnumType,
 } from '@nestjs/graphql'
-import { Prisma } from '../../../generated/prisma/client.js'
+import { Prisma } from '../../generated/prisma/client.js'
 
 export type RestrictProperties<T, U> = {
   [K in keyof T]: K extends keyof U ? T[K] : never

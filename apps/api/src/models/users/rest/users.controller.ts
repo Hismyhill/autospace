@@ -23,9 +23,9 @@ import { UserEntity } from './entity/user.entity.js'
 import { CreateUser } from './dtos/create.dto.js'
 import { checkRowLevelPermission } from '../../../common/auth/util.js'
 import { UpdateUser } from './dtos/update.dto.js'
-import { PrismaService } from '../../../common/prisma/prisma.service.js'
 import type { GetUserType } from '../../../common/types/index.js'
 import { UserQueryDto } from './dtos/query.dto.js'
+import { PrismaService } from '../../../common/prisma/prisma.service.js'
 
 @ApiTags('users')
 @Controller('users')

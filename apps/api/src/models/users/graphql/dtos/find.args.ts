@@ -1,5 +1,5 @@
 import { ArgsType, Field, registerEnumType, PartialType } from '@nestjs/graphql'
-import { Prisma } from '../../../../../generated/prisma/client.js'
+import { Prisma } from '../../../../generated/prisma/client.js'
 import { UserWhereInput, UserWhereUniqueInput } from './where.args.js'
 import { UserOrderByWithRelationInput } from './order-by.args.js'
 import { RestrictProperties } from '../../../../common/dtos/common.input.js'

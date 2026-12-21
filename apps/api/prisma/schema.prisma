@@ -19,11 +19,16 @@ model User {
   credentials   Credentials?
   authProvider  AuthProvider?
   admin         Admin?
+  Manager       Manager?
+  Valet         Valet?
+  Customer      Customer?
 }
 
 model Admin {
   uid           String   @id
-  user          User     @relation(fields: [uid], references: [uid])
+  User          User     @relation(fields: [uid], references: [uid])
+
+  Verifications Verification[]
 
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -32,7 +37,7 @@ model Admin {
 model Credentials {
   uid           String   @id
   email         String   @unique
-  user          User     @relation(fields: [uid], references: [uid])
+  User          User     @relation(fields: [uid], references: [uid])
   passwordHash  String
 
   createdAt     DateTime @default(now())
@@ -43,10 +48,228 @@ model AuthProvider {
   uid   String            @id
 
   type  AuthProviderType
-  user  User              @relation(fields: [uid], references: [uid])
+  User  User              @relation(fields: [uid], references: [uid])
 }
 
 enum AuthProviderType {
   GOOGLE
   CREDENTIALS
+}
+
+model Customer {
+  uid       String   @id
+  User      User     @relation(fields: [uid], references: [uid])
+  displayName String?
+  Bookings  Booking[]
+  Reviews   Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+}
+
+model Manager {
+  uid       String   @id
+  User      User     @relation(fields: [uid], references: [uid])
+
+  displayName String?
+
+  companyId       Int?          @unique
+  Company       Company?      @relation(fields: [companyId], references: [id])
+  BookingTimeLine BookingTimeLine[]
+}
+
+model Valet {
+  uid       String   @id
+  User      User     @relation(fields: [uid], references: [uid])
+
+  displayName String?
+  image       String?
+  licenseID   String  @default("")
+
+  companyId       Int?          
+  Company         Company?      @relation(fields: [companyId], references: [id])
+
+  BookingTimeLine BookingTimeLine[]
+  PickUpAssignments ValetAssignment[] @relation("PickupValet")
+  ReturnAssignments ValetAssignment[] @relation("ReturnValet")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  @@unique([companyId, uid])
+}
+
+model Company {
+  id        Int       @id @default(autoincrement())
+
+  displayName String?
+  description String?
+
+  Garages   Garage[]
+  Managers  Manager[]
+  Valets    Valet[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+}
+
+model Garage {
+  id        Int       @id @default(autoincrement())
+
+  displayName String?
+  description String?
+  images      String[]
+
+  companyId     Int
+  Company       Company       @relation(fields: [companyId], references: [id])
+  Address       Address?
+  Verification  Verification?
+  Reviews       Review[]
+  Slots         Slot[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+}
+
+model Address {
+  id        Int       @id @default(autoincrement())
+
+  address  String
+  lat      Float
+  lng      Float
+
+  garageId Int     @unique
+  Garage   Garage @relation(fields: [garageId], references: [id])
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+}
+
+model Slot {
+  id        Int       @id @default(autoincrement())
+
+  displayName  String
+  pricePerHour Float
+  length       Int
+  width        Int?
+  height       Int?
+  type         SlotType @default(CAR)
+
+  garageId  Int     @unique
+  Garage    Garage @relation(fields: [garageId], references: [id])
+
+  Bookings  Booking[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+}
+
+
+model Booking {
+  id        Int       @id @default(autoincrement())
+
+  pricePerHour Float?
+  totalPrice   Float?
+  startTime    DateTime
+  endTime      DateTime
+  vehiceNumber String
+  phoneNumber  String?
+  passcode     String?
+  status       BookingStatus  @default(BOOKED)
+
+  customerId       String
+  Customer         Customer @relation(fields: [customerId], references: [uid])
+
+  slotId           Int
+  Slot             Slot @relation(fields: [slotId], references: [id])
+  
+  ValetAssignment  ValetAssignment?
+  BookingTimeLine  BookingTimeLine[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+
+  @@index([startTime, endTime])
+}
+
+model ValetAssignment {
+  bookingId Int @id
+
+  pickupLat Float?
+  returnLat Float?
+  pickupLng Float?
+  returnLng Float?
+
+  pickupValetId  String?
+  PickupValet    Valet? @relation("PickupValet", fields: [pickupValetId], references: [uid])
+  returnValetId  String?
+  ReturnValet    Valet? @relation("ReturnValet", fields: [returnValetId], references: [uid])
+  Booking        Booking @relation(fields: [bookingId], references: [id])
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+}
+
+model BookingTimeLine {
+  id Int @id  @default(autoincrement())
+
+  timestamp DateTime  @default(now())
+  status    BookingStatus
+
+  bookingId  Int
+  Booking    Booking @relation(fields: [bookingId], references: [id])
+
+  valetId    String?
+  Valet      Valet? @relation(fields: [valetId], references: [uid])
+
+  managerId  String?
+  Manager    Manager? @relation(fields: [managerId], references: [uid])
+
+ @@index([bookingId])
+}
+
+model Review {
+  id  Int @id @default(autoincrement())
+  
+  rating    Int @default(0)
+  comment   String?
+
+  customerId  String
+  Customer    Customer? @relation(fields: [customerId], references: [uid])
+  
+  garageId  Int
+  Garage    Garage @relation(fields: [garageId], references: [id])
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+}
+
+model Verification {  
+  verified  Boolean @default(false)
+
+  adminId  String
+  Admin    Admin @relation(fields: [adminId], references: [uid])
+  
+  garageId  Int    @id
+  Garage    Garage @relation(fields: [garageId], references: [id])
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now())
+}
+
+enum SlotType {
+  BICYCLE
+  BIKE
+  CAR
+  HEAVY
+}
+
+enum BookingStatus {
+  BOOKED
+  CHECKED_IN
+  CHECK_IN_VALET
+  CHECKED_OUT
+  CHECK_OUT_VALET
+  PICKUP_VALET
+  RETURN_VALET
 }

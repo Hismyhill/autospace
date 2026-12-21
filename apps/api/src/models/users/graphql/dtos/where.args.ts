@@ -1,5 +1,5 @@
 import { Field, InputType, PartialType } from '@nestjs/graphql'
-import { Prisma } from '../../../../../generated/prisma/client.js'
+import { Prisma } from '../../../../generated/prisma/client.js'
 import {
   DateTimeFilter,
   RestrictProperties,
@@ -15,7 +15,10 @@ export class UserWhereUniqueInput {
 @InputType()
 export class UserWhereInputStrict implements RestrictProperties<
   UserWhereInputStrict,
-  Omit<Prisma.UserWhereInput, 'credentials' | 'authProvider' | 'admin'>
+  Omit<
+    Prisma.UserWhereInput,
+    'credentials' | 'authProvider' | 'admin' | 'image'
+  >
 > {
   @Field(() => [UserWhereInputStrict], { nullable: true })
   AND: UserWhereInputStrict[]

@@ -1,5 +1,5 @@
 import { Field, InputType, PartialType } from '@nestjs/graphql'
-import { Prisma } from '../../../../../generated/prisma/client.js'
+import { Prisma } from '../../../../generated/prisma/client.js'
 import { RestrictProperties } from '../../../../common/dtos/common.input.js'
 
 @InputType()
