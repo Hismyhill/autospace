@@ -1,5 +1,5 @@
 import { Field, ObjectType } from '@nestjs/graphql'
-import { User as UserType } from '../../../../../generated/prisma/client.js'
+import { User as UserType } from '../../../../generated/prisma/client.js'
 import { RestrictProperties } from '../../../../common/dtos/common.input.js'
 
 @ObjectType()
@@ -14,5 +14,8 @@ export class User implements RestrictProperties<User, UserType> {
   updatedAt: Date
 
   @Field({ nullable: true })
-  name: string
+  name: string | null
+
+  @Field(() => String, { nullable: true })
+  image: string | null
 }

@@ -7,7 +7,7 @@ export class UserOrderByWithRelationInputStrict implements RestrictProperties<
   UserOrderByWithRelationInputStrict,
   Omit<
     Prisma.UserOrderByWithRelationInput,
-    'credentials' | 'authProvider' | 'admin'
+    'credentials' | 'authProvider' | 'admin' | 'image'
   >
 > {
   @Field(() => Prisma.SortOrder, { nullable: true })

@@ -14,10 +14,18 @@ const MAX_AGE = 24 * 60 * 60
 
 @Module({
   imports: [
-    ConfigModule.forRoot({}),
-    JwtModule.register({
-      secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: MAX_AGE },
+    ConfigModule.forRoot({ isGlobal: true }),
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      useFactory: () => {
+        const secret = process.env.JWT_SECRET
+        if (!secret) throw new Error('JWT_SECRET must have a value')
+
+        return {
+          secret,
+          signOptions: { expiresIn: MAX_AGE },
+        }
+      },
     }),
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,

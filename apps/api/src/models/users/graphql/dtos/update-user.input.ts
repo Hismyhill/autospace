@@ -1,8 +1,13 @@
-import { CreateUserInput } from './create-user.input.js'
-import { InputType, PartialType } from '@nestjs/graphql'
-import type { User as PrismaUser } from '../../../../../generated/prisma/client.js'
+import { Field, InputType } from '@nestjs/graphql'
 
 @InputType()
-export class UpdateUserInput extends PartialType(CreateUserInput) {
-  uid: PrismaUser['uid']
+export class UpdateUserInput {
+  @Field(() => String)
+  uid: string
+
+  @Field({ nullable: true })
+  name: string
+
+  @Field({ nullable: true })
+  image: string
 }

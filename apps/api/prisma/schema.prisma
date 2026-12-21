@@ -14,6 +14,7 @@ model User {
   updatedAt     DateTime        @updatedAt
 
   name          String?
+  image          String?
 
   credentials   Credentials?
   authProvider  AuthProvider?

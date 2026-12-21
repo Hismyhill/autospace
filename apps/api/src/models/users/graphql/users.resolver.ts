@@ -2,7 +2,12 @@ import { Resolver, Query, Mutation, Args } from '@nestjs/graphql'
 import { UsersService } from './users.service.js'
 import { User } from './entity/user.entity.js'
 import { FindManyUserArgs, FindUniqueUserArgs } from './dtos/find.args.js'
-import { CreateUserInput } from './dtos/create-user.input.js'
+import {
+  LoginInput,
+  LoginOutput,
+  RegisterWithCredentialsInput,
+  RegisterWithProviderInput,
+} from './dtos/create-user.input.js'
 import { UpdateUserInput } from './dtos/update-user.input.js'
 import { checkRowLevelPermission } from '../../../common/auth/util.js'
 import type { GetUserType } from '../../../common/types/index.js'
@@ -21,12 +26,28 @@ export class UsersResolver {
 
   // @AllowAuthenticated()
   @Mutation(() => User)
-  createUser(
-    @Args('createUserInput') args: CreateUserInput,
-    @GetUser() user: GetUserType,
+  async registerWithCredentials(
+    @Args('registerUserWithCredentials') args: RegisterWithCredentialsInput,
   ) {
-    // checkRowLevelPermission(user, args.uid)
-    return this.usersService.create(args)
+    return this.usersService.registerWithCredentials(args)
+  }
+
+  @Mutation(() => User)
+  async registerWithProvider(
+    @Args('registerUserWithProvider') args: RegisterWithProviderInput,
+  ) {
+    return this.usersService.registerWithProvider(args)
+  }
+
+  @Mutation(() => LoginOutput)
+  async login(@Args('loginInput') args: LoginInput) {
+    return this.usersService.login(args)
+  }
+
+  @AllowAuthenticated()
+  @Query(() => User)
+  whoami(@GetUser() user: GetUserType) {
+    return this.usersService.findOne({ where: { uid: user.uid } })
   }
 
   @Query(() => [User], { name: 'users' })
@@ -35,7 +56,8 @@ export class UsersResolver {
   }
 
   @Query(() => User, { name: 'user' })
-  findOne(@Args() args: FindUniqueUserArgs) {
+  findOne(@Args() args: FindUniqueUserArgs, @GetUser() user: GetUserType) {
+    checkRowLevelPermission(user, args.where.uid)
     return this.usersService.findOne(args)
   }
 
