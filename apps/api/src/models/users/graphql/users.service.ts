@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common'
 import { FindManyUserArgs, FindUniqueUserArgs } from './dtos/find.args.js'
-import { PrismaService } from '../../../common/prisma/prisma.service.js'
+import { PrismaService } from 'src/common/prisma/prisma.service.js'
 import {
   LoginInput,
   LoginOutput,

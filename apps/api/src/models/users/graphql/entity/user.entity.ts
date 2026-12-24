@@ -1,6 +1,6 @@
 import { Field, ObjectType } from '@nestjs/graphql'
-import { User as UserType } from '../../../../generated/prisma/client.js'
-import { RestrictProperties } from '../../../../common/dtos/common.input.js'
+import { User as UserType } from 'src/generated/prisma/client.js'
+import { RestrictProperties } from 'src/common/dtos/common.input.js'
 
 @ObjectType()
 export class User implements RestrictProperties<User, UserType> {

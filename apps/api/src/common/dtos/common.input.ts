@@ -6,7 +6,8 @@ import {
   ObjectType,
   registerEnumType,
 } from '@nestjs/graphql'
-import { Prisma } from '../../generated/prisma/client.js'
+
+import { $Enums, Prisma } from 'src/generated/prisma/client.js'
 
 export type RestrictProperties<T, U> = {
   [K in keyof T]: K extends keyof U ? T[K] : never
@@ -144,3 +145,7 @@ export class PaginationInput {
   take?: number
   skip?: number
 }
+
+registerEnumType($Enums.AuthProviderType, { name: 'AuthProviderType' })
+registerEnumType($Enums.SlotType, { name: 'SlotType' })
+registerEnumType($Enums.BookingStatus, { name: 'BookingStatus' })

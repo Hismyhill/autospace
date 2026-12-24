@@ -1,0 +1,31 @@
+import { ArgsType, Field, registerEnumType, PartialType } from '@nestjs/graphql'
+import { Prisma } from 'src/generated/prisma/client.js'
+import { SlotOrderByWithRelationInput } from './order-by.args.js'
+import { SlotWhereInput, SlotWhereUniqueInput } from './where.args.js'
+import { RestrictProperties } from 'src/common/dtos/common.input.js'
+
+registerEnumType(Prisma.SlotScalarFieldEnum, {
+  name: 'SlotScalarFieldEnum',
+})
+
+@ArgsType()
+class FindManySlotArgsStrict implements RestrictProperties<
+  FindManySlotArgsStrict,
+  Omit<Prisma.SlotFindManyArgs, 'include' | 'select' | 'omit'>
+> {
+  where: SlotWhereInput
+  orderBy: SlotOrderByWithRelationInput[]
+  cursor: SlotWhereUniqueInput
+  take: number
+  skip: number
+  @Field(() => [Prisma.SlotScalarFieldEnum])
+  distinct: Prisma.SlotScalarFieldEnum[]
+}
+
+@ArgsType()
+export class FindManySlotArgs extends PartialType(FindManySlotArgsStrict) {}
+
+@ArgsType()
+export class FindUniqueSlotArgs {
+  where: SlotWhereUniqueInput
+}

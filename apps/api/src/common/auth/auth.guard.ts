@@ -80,13 +80,16 @@ export class AuthGuard implements CanActivate {
 
     const rolePromises = [
       this.prisma.admin.findUnique({ where: { uid } }),
+      this.prisma.manager.findUnique({ where: { uid } }),
+      this.prisma.valet.findUnique({ where: { uid } }),
       // Add promises for other role models here
     ]
 
-    const [admin] = await Promise.all(rolePromises)
-    if (admin) {
-      roles.push('admin')
-    }
+    const [admin, manager, valet] = await Promise.all(rolePromises)
+
+    admin && roles.push('admin')
+    manager && roles.push('manager')
+    valet && roles.push('valet')
 
     return roles
   }

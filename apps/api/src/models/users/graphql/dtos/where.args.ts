@@ -1,10 +1,15 @@
-import { Field, InputType, PartialType } from '@nestjs/graphql'
-import { Prisma } from '../../../../generated/prisma/client.js'
+import { Field, HideField, InputType, PartialType } from '@nestjs/graphql'
+import { Prisma } from 'src/generated/prisma/client.js'
 import {
   DateTimeFilter,
   RestrictProperties,
   StringFilter,
-} from '../../../../common/dtos/common.input.js'
+} from 'src/common/dtos/common.input.js'
+import type {
+  CustomerNullableScalarRelationFilter,
+  ManagerNullableScalarRelationFilter,
+  ValetNullableScalarRelationFilter,
+} from 'src/generated/prisma/models.js'
 
 @InputType()
 export class UserWhereUniqueInput {
@@ -29,17 +34,24 @@ export class UserWhereInputStrict implements RestrictProperties<
   @Field(() => [UserWhereInputStrict], { nullable: true })
   NOT: UserWhereInputStrict[]
 
-  @Field(() => StringFilter, { nullable: true })
+  @Field(() => StringFilter)
   uid: StringFilter
 
-  @Field(() => DateTimeFilter, { nullable: true })
+  @Field(() => DateTimeFilter)
   createdAt: DateTimeFilter
 
-  @Field(() => DateTimeFilter, { nullable: true })
+  @Field(() => DateTimeFilter)
   updatedAt: DateTimeFilter
 
   @Field(() => StringFilter, { nullable: true })
   name: StringFilter
+
+  @HideField()
+  Manager: ManagerNullableScalarRelationFilter
+  @HideField()
+  Customer: CustomerNullableScalarRelationFilter
+  @HideField()
+  Valet: ValetNullableScalarRelationFilter
 }
 
 @InputType()

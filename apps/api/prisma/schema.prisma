@@ -64,7 +64,7 @@ model Customer {
   Reviews   Review[]
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Manager {
@@ -76,6 +76,9 @@ model Manager {
   companyId       Int?          @unique
   Company       Company?      @relation(fields: [companyId], references: [id])
   BookingTimeLine BookingTimeLine[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Valet {
@@ -94,7 +97,7 @@ model Valet {
   ReturnAssignments ValetAssignment[] @relation("ReturnValet")
 
   createdAt DateTime @default(now())
-  updatedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@unique([companyId, uid])
 }
@@ -110,7 +113,7 @@ model Company {
   Valets    Valet[]
 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Garage {
@@ -128,7 +131,7 @@ model Garage {
   Slots         Slot[]
 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Address {
@@ -142,7 +145,7 @@ model Address {
   Garage   Garage @relation(fields: [garageId], references: [id])
 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Slot {
@@ -161,7 +164,7 @@ model Slot {
   Bookings  Booking[]
 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 
@@ -187,7 +190,7 @@ model Booking {
   BookingTimeLine  BookingTimeLine[]
 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 
   @@index([startTime, endTime])
 }
@@ -207,7 +210,7 @@ model ValetAssignment {
   Booking        Booking @relation(fields: [bookingId], references: [id])
 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model BookingTimeLine {
@@ -241,7 +244,7 @@ model Review {
   Garage    Garage @relation(fields: [garageId], references: [id])
 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Verification {  
@@ -254,7 +257,7 @@ model Verification {
   Garage    Garage @relation(fields: [garageId], references: [id])
 
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 enum SlotType {

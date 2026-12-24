@@ -1,0 +1,31 @@
+import { ArgsType, Field, registerEnumType, PartialType } from '@nestjs/graphql'
+import { Prisma } from 'src/generated/prisma/client.js'
+import { ValetOrderByWithRelationInput } from './order-by.args.js'
+import { ValetWhereInput, ValetWhereUniqueInput } from './where.args.js'
+import { RestrictProperties } from 'src/common/dtos/common.input.js'
+
+registerEnumType(Prisma.ValetScalarFieldEnum, {
+  name: 'ValetScalarFieldEnum',
+})
+
+@ArgsType()
+class FindManyValetArgsStrict implements RestrictProperties<
+  FindManyValetArgsStrict,
+  Omit<Prisma.ValetFindManyArgs, 'include' | 'select' | 'omit'>
+> {
+  where: ValetWhereInput
+  orderBy: ValetOrderByWithRelationInput[]
+  cursor: ValetWhereUniqueInput
+  take: number
+  skip: number
+  @Field(() => [Prisma.ValetScalarFieldEnum])
+  distinct: Prisma.ValetScalarFieldEnum[]
+}
+
+@ArgsType()
+export class FindManyValetArgs extends PartialType(FindManyValetArgsStrict) {}
+
+@ArgsType()
+export class FindUniqueValetArgs {
+  where: ValetWhereUniqueInput
+}

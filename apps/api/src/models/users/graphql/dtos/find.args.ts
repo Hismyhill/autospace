@@ -1,8 +1,8 @@
 import { ArgsType, Field, registerEnumType, PartialType } from '@nestjs/graphql'
-import { Prisma } from '../../../../generated/prisma/client.js'
 import { UserWhereInput, UserWhereUniqueInput } from './where.args.js'
 import { UserOrderByWithRelationInput } from './order-by.args.js'
-import { RestrictProperties } from '../../../../common/dtos/common.input.js'
+import { RestrictProperties } from 'src/common/dtos/common.input.js'
+import { Prisma } from 'src/generated/prisma/client.js'
 
 registerEnumType(Prisma.UserScalarFieldEnum, {
   name: 'UserScalarFieldEnum',

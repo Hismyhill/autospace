@@ -9,13 +9,10 @@ import {
   RegisterWithProviderInput,
 } from './dtos/create-user.input.js'
 import { UpdateUserInput } from './dtos/update-user.input.js'
-import { checkRowLevelPermission } from '../../../common/auth/util.js'
-import type { GetUserType } from '../../../common/types/index.js'
-import {
-  AllowAuthenticated,
-  GetUser,
-} from '../../../common/auth/auth.decorator.js'
-import { PrismaService } from '../../../common/prisma/prisma.service.js'
+import { checkRowLevelPermission } from 'src/common/auth/util.js'
+import type { GetUserType } from 'src/common/types/index.js'
+import { AllowAuthenticated, GetUser } from 'src/common/auth/auth.decorator.js'
+import { PrismaService } from 'src/common/prisma/prisma.service.js'
 
 @Resolver(() => User)
 export class UsersResolver {

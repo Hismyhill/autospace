@@ -6,7 +6,7 @@ import {
   registerEnumType,
 } from '@nestjs/graphql'
 import { User } from '../entity/user.entity.js'
-import { AuthProviderType } from '../../../../generated/prisma/enums.js'
+import { AuthProviderType } from '@prisma/enums.js'
 
 registerEnumType(AuthProviderType, {
   name: 'AuthProviderType',
